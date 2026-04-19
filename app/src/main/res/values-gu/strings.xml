@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">medical reminder</string>
+    <string name="title_settings">સેટિંગ્સ</string>
+    <string name="title_dark_mode">ડાર્ક મોડ</string>
+    <string name="title_language">ભાષા</string>
+    <string name="title_profile">મારી પ્રોફાઇલ</string>
+    <string name="btn_save">સાચવો</string>
+</resources>

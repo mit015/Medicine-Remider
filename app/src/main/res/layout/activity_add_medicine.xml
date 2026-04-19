@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Header -->
+    <ImageView
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/circle_bg_outline"
+        android:padding="8dp"
+        android:src="@drawable/ic_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="#2E8B7F" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Add medicine details"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
+
+    <ImageView
+        android:id="@+id/btnDelete"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="16dp"
+        android:src="@android:drawable/ic_menu_delete"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/tvTitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvTitle"
+        app:tint="#FF0000" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/btnSave"
+        app:layout_constraintTop_toBottomOf="@id/btnBack">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Photo Upload Section (Rounded) -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgMedicine"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/circle_bg_outline"
+                android:padding="2dp"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_camera"
+                app:shapeAppearanceOverlay="@style/CircleImage"
+                app:strokeColor="#2E8B7F"
+                app:strokeWidth="2dp"
+                app:tint="#2E8B7F" />
+
+            <Button
+                android:id="@+id/btnUploadPhoto"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Upload Photo"
+                android:textAllCaps="false"
+                android:textColor="#2E8B7F" />
+
+            <!-- Medicine Name -->
+            <EditText
+                android:id="@+id/etMedicineName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_edittext"
+                android:hint="Enter medicine name"
+                android:padding="15dp"
+                android:textColorHint="#CCCCCC" />
+
+            <!-- Medicine Type Spinner -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Select type of medicine"
+                android:textColor="#000000"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/spinnerType"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_edittext"
+                android:padding="10dp" />
+
+            <!-- Reminder and Dosage Spinners -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reminder" android:textColor="#000000"/>
+                    <Spinner android:id="@+id/spinnerReminder" android:layout_width="match_parent" android:layout_height="45dp" android:layout_marginTop="5dp" android:background="@drawable/bg_rounded_light"/>
+                </LinearLayout>
+
+                <View android:layout_width="15dp" android:layout_height="1dp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dosage" android:textColor="#000000"/>
+                    <Spinner android:id="@+id/spinnerDosage" android:layout_width="match_parent" android:layout_height="45dp" android:layout_marginTop="5dp" android:background="@drawable/bg_rounded_light"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- Stock Tracking Section (New) -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Stock Management"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <CheckBox
+                    android:id="@+id/cbTrackStock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Track medicine stock"
+                    android:textColor="#333333" />
+
+                <EditText
+                    android:id="@+id/etTotalStock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_edittext"
+                    android:hint="Available quantity"
+                    android:inputType="number"
+                    android:padding="12dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- AM / PM Time Section -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Set Reminder Times"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <!-- AM Time -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🌅  AM Time"
+                        android:textColor="#2E8B7F"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnAmTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:backgroundTint="#E8F5F3"
+                        android:text="Not Set"
+                        android:textAllCaps="false"
+                        android:textColor="#2E8B7F"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <View android:layout_width="12dp" android:layout_height="1dp"/>
+
+                <!-- PM Time -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🌆  PM Time"
+                        android:textColor="#E8741B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnPmTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:backgroundTint="#FFF3E8"
+                        android:text="Not Set"
+                        android:textAllCaps="false"
+                        android:textColor="#E8741B"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Also keep legacy single time (hidden, for backward compatibility) -->
+            <Button
+                android:id="@+id/btnAddTime"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#F5F5F5"
+                android:text="General Time: 08:00"
+                android:textAllCaps="false"
+                android:textColor="#333333"
+                android:visibility="gone" />
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- Start Date / End Date Section -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Medicine Schedule Dates"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <!-- Start Date -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📅  Start Date"
+                        android:textColor="#2E8B7F"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnStartDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:backgroundTint="#E8F5F3"
+                        android:text="Select"
+                        android:textAllCaps="false"
+                        android:textColor="#2E8B7F"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View android:layout_width="12dp" android:layout_height="1dp"/>
+
+                <!-- End Date -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📅  End Date"
+                        android:textColor="#E8741B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnEndDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:backgroundTint="#FFF3E8"
+                        android:text="Select"
+                        android:textAllCaps="false"
+                        android:textColor="#E8741B"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Hidden legacy single date button (kept for code compatibility) -->
+            <Button
+                android:id="@+id/btnSelectDate"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#F5F5F5"
+                android:text="Date: 14"
+                android:textAllCaps="false"
+                android:textColor="#333333"
+                android:visibility="gone" />
+
+            <!-- Days of Week -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Days of week"
+                android:textColor="#000000"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:gravity="center">
+                <TextView android:id="@+id/tvSun" android:layout_width="40dp" android:layout_height="40dp" android:text="S" android:gravity="center" android:layout_margin="4dp" android:background="@drawable/bg_item_day" />
+                <TextView android:id="@+id/tvMon" android:layout_width="40dp" android:layout_height="40dp" android:text="M" android:gravity="center" android:layout_margin="4dp" android:background="@drawable/bg_item_day" />
+                <TextView android:id="@+id/tvTue" android:layout_width="40dp" android:layout_height="40dp" android:text="T" android:gravity="center" android:layout_margin="4dp" android:background="@drawable/bg_item_day" />
+                <TextView android:id="@+id/tvWed" android:layout_width="40dp" android:layout_height="40dp" android:text="W" android:gravity="center" android:layout_margin="4dp" android:background="@drawable/bg_item_day" />
+                <TextView android:id="@+id/tvThu" android:layout_width="40dp" android:layout_height="40dp" android:text="T" android:gravity="center" android:layout_margin="4dp" android:background="@drawable/bg_item_day" />
+                <TextView android:id="@+id/tvFri" android:layout_width="40dp" android:layout_height="40dp" android:text="F" android:gravity="center" android:layout_margin="4dp" android:background="@drawable/bg_item_day" />
+                <TextView android:id="@+id/tvSat" android:layout_width="40dp" android:layout_height="40dp" android:text="S" android:gravity="center" android:layout_margin="4dp" android:background="@drawable/bg_item_day" />
+            </LinearLayout>
+
+            <!-- Duration -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Duration (Number of days)"
+                android:textColor="#000000"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/etDuration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_edittext"
+                android:hint="e.g. 7"
+                android:inputType="number"
+                android:padding="15dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnSave"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_margin="16dp"
+        android:backgroundTint="#2E8B7F"
+        android:text="Save Medicine"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        app:cornerRadius="25dp"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

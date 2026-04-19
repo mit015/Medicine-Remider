@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Primary Teal Palette -->
+    <color name="colorPrimary">#1BA08A</color>
+    <color name="colorPrimaryDark">#0C5C50</color>
+    <color name="colorPrimaryLight">#E8F6F3</color>
+    <color name="teal_700">#2E8B7F</color>
+    <color name="teal_200">#D1E7E4</color>
+
+    <!-- Text Colors -->
+    <color name="textDark">#1A2940</color>
+    <color name="textMedium">#5A6B7A</color>
+    <color name="textLight">#9AABB8</color>
+
+    <!-- Backgrounds -->
+    <color name="bgInput">#F4FAF9</color>
+    <color name="bgInputBorder">#C5E0DB</color>
+    <color name="bgScreen">#F0F8F6</color>
+
+    <!-- Accent -->
+    <color name="accent">#FFB254</color>
+    <color name="error">#FF5252</color>
+    <color name="success">#4CAF50</color>
+</resources>
